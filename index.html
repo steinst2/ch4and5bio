@@ -1,0 +1,620 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ecosystems &amp; Populations Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a field atlas. Sticky chapter rail, then each section: notes + key terms, labeled drawings beside ID notes, a "Know for the review" box. Teal water, goldfish orange, sun gold, heat red. */
+:root{
+  --bg:#f2f6f6; --surface:#ffffff; --ink:#13232a; --muted:#56686f; --line:#d3dfe1;
+  --accent:#17666f; --accent-soft:#e0eff0; --fish:#c95a22; --fish-soft:#fbe8dc;
+  --sun:#e4a011; --heat:#cf4430; --cool:#2f73b5; --sky:#e6f1f8; --land:#7d8f4e; --land2:#cdd7ad; --rock:#a9a39a; --gas:#7a63b8; --water:#9cc7de;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#172225; --ink:#e6f0f1; --muted:#9db1b6; --line:#2a3a3e;
+  --accent:#6fc4cc; --accent-soft:#1d3236; --fish:#f2965f; --fish-soft:#3a2419;
+  --sun:#f2c14a; --heat:#ef7a63; --cool:#7fb3e6; --sky:#16262e; --land:#a6b874; --land2:#344026; --rock:#6f6a62; --gas:#b29ef0; --water:#2c5a72; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#172225; --ink:#e6f0f1; --muted:#9db1b6; --line:#2a3a3e;
+  --accent:#6fc4cc; --accent-soft:#1d3236; --fish:#f2965f; --fish-soft:#3a2419;
+  --sun:#f2c14a; --heat:#ef7a63; --cool:#7fb3e6; --sky:#16262e; --land:#a6b874; --land2:#344026; --rock:#6f6a62; --gas:#b29ef0; --water:#2c5a72; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.12}
+header.top{padding-block:40px 18px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fish)}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.lede{max-width:64ch;color:var(--muted);margin:12px 0 0}
+.hint{font-size:15px;color:var(--muted);margin-top:10px}
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.rail a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.rail a b{font-family:var(--f-mono);font-weight:500;color:var(--fish);margin-right:6px;font-size:12px}
+nav.rail a:hover,nav.rail a:focus-visible{border-color:var(--accent);outline:none}
+section.sec{padding-top:48px;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sec-num{font:500 14px var(--f-mono);color:var(--fish)}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em}
+.slides{font:500 12px var(--f-mono);color:var(--muted);margin-left:auto}
+.slides a{color:var(--accent)}
+.listen{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.listen[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+.intro ul{margin:0;padding-left:20px}.intro li{margin:4px 0}
+.terms{background:var(--accent-soft);border-radius:10px;padding:16px 18px}
+.terms h3{font:500 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.terms dl{margin:0;display:grid;gap:7px}
+.terms dt{font-weight:700;display:inline}.terms dd{display:inline;margin:0;color:var(--muted)}.terms dd::before{content:": "}
+dfn{font-style:normal;font-weight:700;color:var(--accent)}
+.card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+@media (max-width:760px){.card{grid-template-columns:1fr;padding:16px}}
+.card .fig,.card .facts{min-width:0}
+.card h4{font-size:21px;font-weight:600;margin:0 0 2px}
+.figno{font:500 12px var(--f-mono);color:var(--muted)}
+.facts dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.facts dt{font:500 11px/1.9 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--fish)}
+.facts dd{margin:0}
+.tip{margin-top:12px;font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}.tip b{color:var(--ink)}
+.game{margin-top:12px;font-size:15px;background:var(--fish-soft);border-radius:8px;padding:9px 12px}
+.game b{color:var(--fish)}
+svg.dia{width:100%;height:auto;display:block;font-family:var(--f-body);margin-top:8px}
+.dia .lb{font-size:13px;font-weight:700;fill:var(--ink)}
+.dia .lbs{font-size:11.5px;fill:var(--muted)}
+.dia .cap{font-size:12px;fill:var(--muted)}
+.dia .ld{stroke:var(--muted);stroke-width:1}
+.dia .dot{fill:var(--ink)}
+.dia .axis{stroke:var(--ink);stroke-width:1.5;fill:none}
+.dia .sky{fill:var(--sky)}
+.dia .ground{fill:var(--land)}
+.dia .ground2{fill:var(--land2)}
+.dia .rock{fill:var(--rock)}
+.dia .water{fill:var(--water)}
+.dia .sun{fill:var(--sun)}
+.dia .ray{stroke:var(--sun);stroke-width:2.5;fill:none}
+.dia .heatl{stroke:var(--heat);stroke-width:2.5;fill:none}
+.dia .cooll{stroke:var(--cool);stroke-width:2.5;fill:none}
+.dia .gasd{fill:var(--gas)}
+.dia .atm{fill:var(--gas);opacity:.12}
+.dia .pol{fill:var(--cool);opacity:.35}
+.dia .tem{fill:var(--land);opacity:.45}
+.dia .tro{fill:var(--fish);opacity:.4}
+.dia .lat{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.dia .earth{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dia .cloud{fill:var(--surface);stroke:var(--muted)}
+.dia .rain{stroke:var(--cool);stroke-width:1.5}
+.dia .tree{fill:var(--land)}
+.dia .trunk{fill:var(--rock)}
+.dia .zoneA{fill:var(--accent);opacity:.25}
+.dia .zoneB{fill:var(--fish);opacity:.3}
+.dia .box{fill:var(--accent-soft);stroke:var(--accent)}
+.dia .boxf{fill:var(--fish-soft);stroke:var(--fish)}
+.dia .arrow{stroke:var(--accent);stroke-width:2;fill:none}
+.dia .arrowf{stroke:var(--fish);stroke-width:2;fill:none}
+.dia .jl{stroke:var(--fish);stroke-width:3;fill:none}
+.dia .sl{stroke:var(--accent);stroke-width:3;fill:none}
+.dia .kl{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.dia .gap{fill:var(--accent);opacity:.18}
+.dia .bar{fill:var(--accent)}
+.dia .barf{fill:var(--fish)}
+.dia .hl{fill:none;stroke:#f5b400;stroke-width:3.5}
+@media (prefers-reduced-motion:no-preference){.dia .hl{animation:pulse 1.4s ease-in-out infinite}}
+@keyframes pulse{50%{stroke-width:6;opacity:.7}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.grid2 article{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.grid2 h3{font-size:19px;font-weight:600}
+.grid2 ul{margin:8px 0 0;padding-left:20px}
+.grid2 article.dd h3{color:var(--accent)}.grid2 article.di h3{color:var(--fish)}
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--fish);background:var(--accent-soft)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:700}
+.sym{font:500 14px var(--f-mono);white-space:nowrap}
+.review{margin-top:22px;border:1.5px dashed var(--fish);border-radius:12px;padding:16px 20px;background:var(--surface)}
+.review h3{font:500 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fish);margin-bottom:10px}
+.review ul{margin:0;padding-left:20px;columns:2 340px;column-gap:32px}
+.review li{margin:0 0 7px;break-inside:avoid}
+.qmap td:first-child{font-family:var(--f-mono);font-weight:500;color:var(--muted);width:3em}
+.qmap td:nth-child(2){font-weight:400}
+.qmap td a{white-space:nowrap;font-weight:600}
+.qmap tr.grp td{background:var(--bg);font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+footer{margin-top:56px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--accent)}
+.g{cursor:help;text-decoration:underline dotted var(--accent) 2px;text-underline-offset:3px;border-radius:3px}
+.g:hover,.g:focus-visible,.g.on{background:var(--accent-soft);outline:none}
+#pop{position:fixed;z-index:20;width:min(330px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(10,30,35,.25);padding:10px 12px 12px;pointer-events:none}
+#pop .pz{border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line);margin-bottom:6px}
+#pop .pz svg{margin:0}
+#pop h5{font-family:var(--f-display);font-size:18px;font-weight:600;margin:4px 0 2px}
+#pop p{margin:0;font-size:15px;line-height:1.45}
+#pop small{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+.speaking{background:var(--accent-soft);border-radius:6px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+<marker id="mF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fish)"/></marker>
+<marker id="mH" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--heat)"/></marker>
+<marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--cool)"/></marker>
+<marker id="mS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--sun)"/></marker>
+<clipPath id="cpEarth"><circle cx="150" cy="125" r="100"/></clipPath>
+</defs></svg>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Biology · Chapters 4 and 5</div>
+  <h1>Ecosystems &amp; populations, section by section</h1>
+  <p class="lede">Each section follows our slides: the key terms in plain words, labeled drawings, a <b>Know for the review</b> box, and where you saw it in Goldfish Getaway. The slide numbers link straight to our decks.</p>
+  <p class="hint">Point at (or tap) any <span class="g" tabindex="0" data-g="carrying capacity">underlined term</span> to see its meaning, circled in a drawing. Press <b>Listen</b> on any section to hear it read aloud.</p>
+</header>
+<nav class="rail" aria-label="Sections">
+  <a href="#s41"><b>4·1</b>Climate</a><a href="#s42"><b>4·2</b>Interactions</a><a href="#s43"><b>4·3</b>Succession</a>
+  <a href="#s51"><b>5·1</b>Growth</a><a href="#s52"><b>5·2</b>Limiting factors</a><a href="#s53"><b>5·3</b>Humans</a>
+  <a href="#sgg"><b>GG</b>Goldfish Getaway</a><a href="#qmap"><b>Q</b>Review map</a>
+</nav>
+
+<!-- 4.1 CLIMATE -->
+<section class="sec" id="s41">
+  <div class="sec-head"><span class="sec-num">4.1</span><h2>Climate and heat</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 4 slides <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_24" target="_blank" rel="noopener">11</a>–<a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_154" target="_blank" rel="noopener">42</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li><dfn class="g" tabindex="0" data-g="weather">Weather</dfn> is what the air is doing today. <dfn class="g" tabindex="0" data-g="climate">Climate</dfn> is the pattern of weather over many years.</li>
+      <li>Climate is shaped by heat trapped in the air, latitude, wind and ocean currents moving heat, how much rain falls, and the shape and height of the land.</li>
+      <li>The <dfn class="g" tabindex="0" data-g="greenhouse effect">greenhouse effect</dfn> keeps Earth warm enough for life. Too much greenhouse gas: Earth warms. Too little: Earth gets very cold.</li>
+      <li>Because Earth is round, the sun hits the equator straight on and the poles at a low angle. That makes three climate zones.</li>
+      <li><dfn class="g" tabindex="0" data-g="unequal heating">Unequal heating</dfn> of Earth makes warm air rise and cold air sink. That creates winds and ocean currents, which move heat around the planet.</li>
+    </ul>
+    <aside class="terms"><h3>Key terms</h3><dl>
+      <div><dt class="g" tabindex="0" data-g="climate">Climate</dt><dd>long-term weather pattern</dd></div>
+      <div><dt class="g" tabindex="0" data-g="greenhouse gases">Greenhouse gases</dt><dd>CO₂, methane, water vapor; trap heat</dd></div>
+      <div><dt class="g" tabindex="0" data-g="latitude">Latitude</dt><dd>distance north or south of the equator</dd></div>
+      <div><dt class="g" tabindex="0" data-g="convection">Convection</dt><dd>warm rises, cool sinks, in a loop</dd></div>
+      <div><dt class="g" tabindex="0" data-g="rain shadow">Rain shadow</dt><dd>dry side of a mountain</dd></div>
+      <div><dt class="g" tabindex="0" data-g="biome">Biome</dt><dd>region with a typical climate and living things</dd></div>
+    </dl></aside>
+  </div>
+
+  <div class="card">
+    <div class="fig" id="fig-gh"><span class="figno">Fig 4.1 · Ch 4 slides 12–14</span><h4>The greenhouse effect</h4>
+    <svg class="dia" viewBox="0 0 470 230" role="img" aria-label="Sunlight passes through greenhouse gases, the ground turns it into heat, gases trap some heat and some escapes"><title>The greenhouse effect</title>
+      <rect class="sky" x="0" y="0" width="280" height="190"/>
+      <g data-k="greenhouse gases" data-hl="140 85 135 28"><rect class="atm" x="0" y="60" width="280" height="50"/>
+      <circle class="gasd" cx="20" cy="78" r="4"/><circle class="gasd" cx="62" cy="96" r="4"/><circle class="gasd" cx="98" cy="72" r="4"/><circle class="gasd" cx="140" cy="100" r="4"/><circle class="gasd" cx="182" cy="74" r="4"/><circle class="gasd" cx="222" cy="98" r="4"/><circle class="gasd" cx="262" cy="80" r="4"/></g>
+      <circle class="sun" cx="30" cy="28" r="18"/>
+      <g data-k="greenhouse effect" data-hl="185 135 60 55"><path class="ray" d="M45,40 L120,183" marker-end="url(#mS)"/><path class="ray" d="M53,36 L160,183" marker-end="url(#mS)"/>
+      <path class="heatl" d="M175,187 q8,-12 0,-24 q-8,-12 0,-24 q8,-12 0,-24 q-8,-12 0,-24"/><path class="heatl" d="M180,94 L214,178" marker-end="url(#mH)"/></g>
+      <path class="heatl" d="M245,187 q8,-12 0,-24 q-8,-12 0,-24 q8,-12 0,-24 q-8,-12 0,-24 q8,-12 0,-24 q-8,-12 0,-24 q8,-12 0,-24" marker-end="url(#mH)"/>
+      <rect class="ground" x="0" y="187" width="280" height="40"/>
+      <line class="ld" x1="248" y1="30" x2="296" y2="22"/><circle class="dot" cx="248" cy="30" r="2.2"/><text class="lb" x="300" y="22">Some heat escapes</text><text class="lbs" x="300" y="37">to space</text>
+      <line class="ld" x1="74" y1="95" x2="296" y2="62"/><circle class="dot" cx="74" cy="95" r="2.2"/><text class="lb" x="300" y="62">Sunlight</text><text class="lbs" x="300" y="77">passes through the gases</text>
+      <line class="ld" x1="262" y1="80" x2="296" y2="104"/><circle class="dot" cx="262" cy="80" r="2.2"/><text class="lb" x="300" y="104">Greenhouse gases</text><text class="lbs" x="300" y="119">CO₂, methane, water vapor</text>
+      <line class="ld" x1="198" y1="138" x2="296" y2="148"/><circle class="dot" cx="198" cy="138" r="2.2"/><text class="lb" x="300" y="148">Heat is trapped</text><text class="lbs" x="300" y="163">and sent back down</text>
+      <line class="ld" x1="140" y1="205" x2="296" y2="198"/><circle class="dot" cx="140" cy="205" r="2.2"/><text class="lb" x="300" y="198">Ground</text><text class="lbs" x="300" y="213">turns sunlight into heat</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Idea</dt><dd>The gases work like a blanket. Light gets in; some of the heat can't get out.</dd>
+      <dt>Too much</dt><dd>More heat is trapped, so Earth warms.</dd>
+      <dt>Too little</dt><dd>Heat escapes, so Earth gets very cold.</dd>
+    </dl><p class="tip"><b>Remember:</b> the greenhouse effect is natural and keeps Earth livable. Changing the amount of gas changes the temperature.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="fig" id="fig-lat"><span class="figno">Fig 4.2 · Ch 4 slides 18, 33</span><h4>Latitude and climate zones</h4>
+    <svg class="dia" viewBox="0 0 470 250" role="img" aria-label="Earth with polar, temperate and tropical zones and sun rays hitting at different angles"><title>Latitude and climate zones</title>
+      <g clip-path="url(#cpEarth)">
+        <g data-k="polar zone" data-hl="150 29 45 10"><rect class="pol" x="40" y="20" width="220" height="13"/><rect class="pol" x="40" y="217" width="220" height="13"/></g>
+        <g data-k="temperate zone" data-hl="150 59 100 30"><rect class="tem" x="40" y="33" width="220" height="52"/><rect class="tem" x="40" y="165" width="220" height="52"/></g>
+        <g data-k="tropical zone" data-hl="150 125 105 42"><rect class="tro" x="40" y="85" width="220" height="80"/></g>
+      </g>
+      <circle class="earth" cx="150" cy="125" r="100"/>
+      <line class="lat" x1="110" y1="33" x2="190" y2="33"/><line class="lat" x1="58" y1="85" x2="242" y2="85"/><line class="lat" x1="50" y1="125" x2="250" y2="125"/><line class="lat" x1="58" y1="165" x2="242" y2="165"/><line class="lat" x1="110" y1="217" x2="190" y2="217"/>
+      <text class="lbs" x="106" y="31" text-anchor="end">66.5°N</text><text class="lbs" x="54" y="83" text-anchor="end">23.5°N</text><text class="lbs" x="54" y="177" text-anchor="end">23.5°S</text><text class="lbs" x="106" y="229" text-anchor="end">66.5°S</text>
+      <text class="lbs" x="150" y="121" text-anchor="middle">Equator 0°</text>
+      <g data-k="latitude" data-hl="30 125 28 80"><path class="ray" d="M0,50 L80,50" marker-end="url(#mS)"/><path class="ray" d="M0,125 L46,125" marker-end="url(#mS)"/><path class="ray" d="M0,200 L80,200" marker-end="url(#mS)"/></g>
+      <line class="ld" x1="175" y1="27" x2="306" y2="24"/><circle class="dot" cx="175" cy="27" r="2.2"/><text class="lb" x="310" y="24">Polar zones</text><text class="lbs" x="310" y="39">66.5° to 90°, coldest</text>
+      <line class="ld" x1="225" y1="62" x2="306" y2="72"/><circle class="dot" cx="225" cy="62" r="2.2"/><text class="lb" x="310" y="72">Temperate zones</text><text class="lbs" x="310" y="87">23.5° to 66.5°, seasons</text><text class="lbs" x="310" y="101">(Michigan is here)</text>
+      <line class="ld" x1="235" y1="140" x2="306" y2="140"/><circle class="dot" cx="235" cy="140" r="2.2"/><text class="lb" x="310" y="140">Tropical zone</text><text class="lbs" x="310" y="155">23.5°N to 23.5°S, warm all year</text>
+      <line class="ld" x1="48" y1="125" x2="306" y2="200"/><circle class="dot" cx="48" cy="125" r="2.2"/><text class="lb" x="310" y="200">Direct rays at the equator</text><text class="lbs" x="310" y="215">low-angle rays near the poles</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Idea</dt><dd>The angle of the sun’s rays sets the zone. Straight-on rays heat more than slanted ones.</dd>
+      <dt>Trend</dt><dd>Moving away from the equator, it gets colder.</dd>
+      <dt>Seasons</dt><dd>Caused by the changing angle of the sun, not by distance from the sun.</dd>
+    </dl><div class="game"><b>Goldfish Getaway:</b> Lake Tahoe and Lake Mead sit in the temperate zone, the same as Saginaw Bay.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="fig" id="fig-conv"><span class="figno">Fig 4.3 · Ch 4 slides 37–42</span><h4>Unequal heating moves heat</h4>
+    <svg class="dia" viewBox="0 0 470 200" role="img" aria-label="Convection loop: warm air rises at the equator, cools, sinks at the pole and flows back"><title>Convection loop</title>
+      <g data-k="convection" data-hl="145 105 100 70"><path class="heatl" d="M60,160 L60,52" marker-end="url(#mH)"/><path class="cooll" d="M66,44 L228,44" marker-end="url(#mC)"/><path class="cooll" d="M236,52 L236,160" marker-end="url(#mC)"/><path class="cooll" d="M228,168 L70,168" marker-end="url(#mC)"/></g>
+      <g data-k="unequal heating" data-hl="60 186 45 12"><rect x="20" y="178" width="250" height="4" class="ground"/><text class="lb" x="22" y="196">Equator: warm</text><text class="lb" x="268" y="196" text-anchor="end">Pole: cold</text></g>
+      <line class="ld" x1="60" y1="105" x2="296" y2="30"/><circle class="dot" cx="60" cy="105" r="2.2"/><text class="lb" x="300" y="30">Warm air rises</text><text class="lbs" x="300" y="45">heat flows from warm to cold</text>
+      <line class="ld" x1="150" y1="44" x2="296" y2="76"/><circle class="dot" cx="150" cy="44" r="2.2"/><text class="lb" x="300" y="76">Moves toward the poles</text><text class="lbs" x="300" y="91">and cools</text>
+      <line class="ld" x1="236" y1="110" x2="296" y2="122"/><circle class="dot" cx="236" cy="110" r="2.2"/><text class="lb" x="300" y="122">Cold air sinks</text>
+      <line class="ld" x1="150" y1="168" x2="296" y2="160"/><circle class="dot" cx="150" cy="168" r="2.2"/><text class="lb" x="300" y="160">Flows back</text><text class="lbs" x="300" y="175">this loop makes wind</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Causes</dt><dd>Unequal heating causes <b>winds</b>, <b>ocean currents</b> and <b>weather</b>.</dd>
+      <dt>Oceans</dt><dd>Same loop in water: cold water sinks near the poles, flows along the bottom, and rises in warm places. Currents warm or cool the land nearby.</dd>
+      <dt>Heat moves by</dt><dd>Radiation (from the sun), conduction (touching), convection (rising and sinking in a loop).</dd>
+    </dl></div>
+  </div>
+
+  <div class="card">
+    <div class="fig" id="fig-rain"><span class="figno">Fig 4.4 · Ch 4 slide 11</span><h4>Mountains and the rain shadow</h4>
+    <svg class="dia" viewBox="0 0 470 210" role="img" aria-label="Moist air rises over a mountain, rains on the west side, and leaves the east side dry"><title>Rain shadow</title>
+      <rect class="sky" x="0" y="0" width="280" height="180"/>
+      <polygon class="rock" points="60,180 150,45 240,180"/>
+      <rect class="ground" x="0" y="180" width="280" height="25"/>
+      <g data-k="rain shadow" data-hl="250 160 30 22"><rect class="ground2" x="240" y="180" width="40" height="25"/></g>
+      <path class="arrow" d="M8,165 C50,160 90,100 140,50" marker-end="url(#mA)"/>
+      <path class="arrowf" d="M162,50 C200,90 225,140 272,160" marker-end="url(#mF)"/>
+      <ellipse class="cloud" cx="92" cy="70" rx="26" ry="12"/><ellipse class="cloud" cx="110" cy="64" rx="18" ry="10"/>
+      <line class="rain" x1="82" y1="88" x2="78" y2="104"/><line class="rain" x1="94" y1="88" x2="90" y2="104"/><line class="rain" x1="106" y1="86" x2="102" y2="102"/>
+      <line class="ld" x1="30" y1="160" x2="296" y2="24"/><circle class="dot" cx="30" cy="160" r="2.2"/><text class="lb" x="300" y="24">Moist air from the Pacific</text><text class="lbs" x="300" y="39">rises and cools</text>
+      <line class="ld" x1="100" y1="100" x2="296" y2="74"/><circle class="dot" cx="100" cy="100" r="2.2"/><text class="lb" x="300" y="74">Rain falls on the west side</text><text class="lbs" x="300" y="89">wet, green</text>
+      <line class="ld" x1="215" y1="125" x2="296" y2="122"/><circle class="dot" cx="215" cy="125" r="2.2"/><text class="lb" x="300" y="122">Dry air sinks</text><text class="lbs" x="300" y="137">east side</text>
+      <line class="ld" x1="258" y1="190" x2="296" y2="172"/><circle class="dot" cx="258" cy="190" r="2.2"/><text class="lb" x="300" y="172">Rain shadow</text><text class="lbs" x="300" y="187">dry land, like the Great Plains</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Idea</dt><dd>Mountains decide where water falls. The side facing the wind gets the rain.</dd>
+      <dt>Rockies</dt><dd>West side: wetter. East side: drier.</dd>
+    </dl>
+    <div class="tbl" style="min-width:0"><table style="min-width:0;font-size:15px"><thead><tr><th></th><th>Wet</th><th>Dry</th></tr></thead><tbody>
+      <tr><td>Warm</td><td>Tropical rainforest</td><td>Desert</td></tr>
+      <tr><td>Cool</td><td>Temperate forest (Michigan), temperate rainforest</td><td>Grassland, tundra</td></tr></tbody></table></div>
+    <p class="tip"><b><span class="g" tabindex="0" data-g="biome">Biomes</span> are set by location:</b> latitude gives the heat, and wind, water and mountains give the moisture.</p></div>
+  </div>
+
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li><b>Weather</b> changes day to day; <b>climate</b> is the pattern over many years.</li>
+    <li>Climate factors: heat trapped by gases, <b>latitude</b>, wind and ocean currents, rainfall, and land shape and height.</li>
+    <li>The <b>greenhouse effect</b> keeps Earth livable. Too much gas: warmer. Too little: colder.</li>
+    <li>Zones differ because of the <b>angle of the sun’s rays</b>.</li>
+    <li>Polar 66.5°–90°, temperate 23.5°–66.5°, tropical 0°–23.5° (N and S).</li>
+    <li>Away from the equator, temperature <b>drops</b>.</li>
+    <li>Warm air <b>rises</b>, cool air <b>sinks</b>. Unequal heating causes winds, ocean currents and weather.</li>
+    <li>Mountains: the windward (west) side is wet; the other side is a dry <b>rain shadow</b>.</li>
+  </ul></div>
+</section>
+<!-- 4.2 INTERACTIONS -->
+<section class="sec" id="s42">
+  <div class="sec-head"><span class="sec-num">4.2</span><h2>Biotic, abiotic and interactions</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 4 slides <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_163" target="_blank" rel="noopener">43</a>–<a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_71" target="_blank" rel="noopener">54</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li><dfn class="g" tabindex="0" data-g="biotic">Biotic</dfn> factors are living: plants, animals, bacteria, fungi. <dfn class="g" tabindex="0" data-g="abiotic">Abiotic</dfn> factors are nonliving: temperature, water, sunlight, soil, salt, oxygen.</li>
+      <li>Together they decide whether an organism survives and how much an ecosystem can produce.</li>
+      <li>A <dfn class="g" tabindex="0" data-g="habitat">habitat</dfn> is where an organism lives. A <dfn class="g" tabindex="0" data-g="niche">niche</dfn> is its role: what it eats, where and when it feeds, and the conditions it needs.</li>
+      <li>Organisms interact in three main ways: <dfn class="g" tabindex="0" data-g="competition">competition</dfn>, <dfn class="g" tabindex="0" data-g="predation">predation</dfn> and <dfn class="g" tabindex="0" data-g="symbiosis">symbiosis</dfn>.</li>
+    </ul>
+    <aside class="terms"><h3>Key terms</h3><dl>
+      <div><dt class="g" tabindex="0" data-g="niche">Niche</dt><dd>an organism’s role and needs</dd></div>
+      <div><dt class="g" tabindex="0" data-g="predator">Predator</dt><dd>hunts and eats</dd></div>
+      <div><dt class="g" tabindex="0" data-g="prey">Prey</dt><dd>gets hunted and eaten</dd></div>
+      <div><dt class="g" tabindex="0" data-g="mutualism">Mutualism</dt><dd>both benefit (+ +)</dd></div>
+      <div><dt class="g" tabindex="0" data-g="commensalism">Commensalism</dt><dd>one benefits, other unaffected (+ 0)</dd></div>
+      <div><dt class="g" tabindex="0" data-g="parasitism">Parasitism</dt><dd>one benefits, host harmed (+ −)</dd></div>
+    </dl></aside>
+  </div>
+
+  <div class="grid2">
+    <article class="dd"><h3>Biotic: living</h3><ul><li>Plants and algae</li><li>Animals, like goldfish, warblers, wolves</li><li>Bacteria and fungi</li><li>Predators and parasites</li></ul></article>
+    <article class="di"><h3>Abiotic: nonliving</h3><ul><li>Temperature and sunlight</li><li>Water, oxygen and salt</li><li><b>Soil</b> (yes, abiotic)</li><li>Humidity and rainfall</li></ul></article>
+  </div>
+
+  <div class="card">
+    <div class="fig" id="fig-niche"><span class="figno">Fig 4.5 · Ch 4 slides 43, 48</span><h4>Same habitat, different niches</h4>
+    <svg class="dia" viewBox="0 0 470 230" role="img" aria-label="One tree is the habitat; one warbler feeds high, another feeds low"><title>Habitat and niche</title>
+      <g data-k="habitat" data-hl="130 110 100 105"><rect class="trunk" x="120" y="165" width="20" height="55"/><polygon class="tree" points="40,170 130,12 220,170"/></g>
+      <g data-k="niche" data-hl="130 58 48 30"><polygon class="zoneA" points="102,62 130,12 158,62"/><polygon class="zoneA" points="90,82 102,62 158,62 170,82"/></g>
+      <g data-k="competition" data-hl="130 138 75 26"><polygon class="zoneB" points="62,150 76,124 184,124 198,150"/></g>
+      <line class="ld" x1="130" y1="50" x2="296" y2="40"/><circle class="dot" cx="130" cy="50" r="2.2"/><text class="lb" x="300" y="40">Warbler A feeds high</text><text class="lbs" x="300" y="55">its niche: insects at the top</text>
+      <line class="ld" x1="150" y1="138" x2="296" y2="110"/><circle class="dot" cx="150" cy="138" r="2.2"/><text class="lb" x="300" y="110">Warbler B feeds low</text><text class="lbs" x="300" y="125">its niche: insects lower down</text>
+      <line class="ld" x1="130" y1="195" x2="296" y2="180"/><circle class="dot" cx="130" cy="195" r="2.2"/><text class="lb" x="300" y="180">The tree is the habitat</text><text class="lbs" x="300" y="195">where both birds live</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Different niches</dt><dd>Same habitat, different jobs: <b>less</b> competition. They can share the tree.</dd>
+      <dt>Overlapping niches</dt><dd>Same food, same place: they <b>compete</b>, and one may push the other out.</dd>
+      <dt>Predator vs prey</dt><dd>A predator hunts and eats; the prey is eaten. Predators are biotic factors that limit prey.</dd>
+    </dl><div class="game"><b>Goldfish Getaway, Location 3:</b> goldfish in Lake Tahoe overlap the niche of native fish, so they compete for the same food.</div></div>
+  </div>
+
+  <div class="tbl"><table><thead><tr><th>Symbiosis</th><th>Who benefits?</th><th>Example from class</th></tr></thead><tbody>
+    <tr><td><span class="g" tabindex="0" data-g="mutualism">Mutualism</span></td><td><span class="sym">+ / +</span> both</td><td>Michigan honeybees and apple blossoms: bees get nectar, trees get pollinated</td></tr>
+    <tr><td><span class="g" tabindex="0" data-g="commensalism">Commensalism</span></td><td><span class="sym">+ / 0</span> one, the other is unaffected</td><td>A bird nesting in a tree: the bird gets a home, the tree is not helped or harmed</td></tr>
+    <tr><td><span class="g" tabindex="0" data-g="parasitism">Parasitism</span></td><td><span class="sym">+ / −</span> one, the host is harmed</td><td>A tick on a person; heartworms living in a dog’s heart and lungs, feeding off the dog and damaging its organs</td></tr>
+  </tbody></table></div>
+
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li>Biotic = living. Abiotic = nonliving. <b>Soil is abiotic.</b></li>
+    <li>Habitat = <b>where</b> it lives. Niche = its <b>role</b> and needs.</li>
+    <li>Overlapping niches lead to <b>competition</b>. Different niches in one habitat mean <b>less</b> competition.</li>
+    <li>Predators (living) affect other biotic factors by eating prey and keeping prey numbers in check.</li>
+    <li>Mutualism + +, commensalism + 0, parasitism + −.</li>
+    <li>The heartworm is a parasite: it lives in the dog and harms it while it feeds.</li>
+  </ul></div>
+</section>
+
+<!-- 4.3 SUCCESSION -->
+<section class="sec" id="s43">
+  <div class="sec-head"><span class="sec-num">4.3</span><h2>Ecological succession</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 4 slides <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_84" target="_blank" rel="noopener">56</a>–<a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_104" target="_blank" rel="noopener">62</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46ed31ceed_0_47" target="_blank" rel="noopener">69</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li><dfn class="g" tabindex="0" data-g="succession">Ecological succession</dfn> is the slow, step-by-step change in which species live in an area over time.</li>
+      <li><dfn class="g" tabindex="0" data-g="primary succession">Primary succession</dfn> starts on bare rock with no soil, like cooled lava or rock left by a glacier. It takes a very long time.</li>
+      <li><dfn class="g" tabindex="0" data-g="secondary succession">Secondary succession</dfn> starts after a fire, flood or clearing, where the soil is still there. It goes faster.</li>
+      <li><dfn class="g" tabindex="0" data-g="pioneer species">Pioneer species</dfn>, like lichens, come first and break rock down into soil.</li>
+      <li>The end point is a stable <dfn class="g" tabindex="0" data-g="climax community">climax community</dfn>, like a mature forest.</li>
+    </ul>
+    <aside class="terms"><h3>Key terms</h3><dl>
+      <div><dt class="g" tabindex="0" data-g="pioneer species">Pioneer species</dt><dd>first life on bare rock</dd></div>
+      <div><dt class="g" tabindex="0" data-g="climax community">Climax community</dt><dd>stable, mature community at the end</dd></div>
+      <div><dt class="g" tabindex="0" data-g="retrogression">Retrogression</dt><dd>succession running backward: an ecosystem losing species</dd></div>
+    </dl></aside>
+  </div>
+  <div class="card"><div class="fig" id="fig-succ" style="grid-column:1/-1"><span class="figno">Fig 4.6 · Ch 4 slides 56, 69</span><h4>Primary vs secondary succession</h4>
+    <div style="overflow-x:auto"><svg class="dia" viewBox="0 0 660 230" style="min-width:560px" role="img" aria-label="Primary succession: bare rock, lichens, mosses, grasses, shrubs, trees. Secondary succession starts at grasses after a disturbance."><title>Succession</title>
+      <text class="lb" x="8" y="22">Primary: starts with no soil</text>
+      <g data-k="primary succession" data-hl="56 58 52 28"><rect class="box" x="8" y="34" width="96" height="48" rx="8"/><text class="lb" x="56" y="56" text-anchor="middle">Bare rock</text><text class="lbs" x="56" y="71" text-anchor="middle">no soil</text></g>
+      <g data-k="pioneer species" data-hl="166 58 52 28"><rect class="boxf" x="118" y="34" width="96" height="48" rx="8"/><text class="lb" x="166" y="56" text-anchor="middle">Lichens</text><text class="lbs" x="166" y="71" text-anchor="middle">pioneer species</text></g>
+      <rect class="box" x="228" y="34" width="96" height="48" rx="8"/><text class="lb" x="276" y="56" text-anchor="middle">Mosses</text><text class="lbs" x="276" y="71" text-anchor="middle">thin soil forms</text>
+      <rect class="box" x="338" y="34" width="96" height="48" rx="8"/><text class="lb" x="386" y="62" text-anchor="middle">Grasses</text>
+      <rect class="box" x="448" y="34" width="96" height="48" rx="8"/><text class="lb" x="496" y="62" text-anchor="middle">Shrubs</text>
+      <g data-k="climax community" data-hl="606 58 52 28"><rect class="box" x="558" y="34" width="96" height="48" rx="8"/><text class="lb" x="606" y="56" text-anchor="middle">Trees</text><text class="lbs" x="606" y="71" text-anchor="middle">climax community</text></g>
+      <path class="arrow" d="M104,58 L116,58" marker-end="url(#mA)"/><path class="arrow" d="M214,58 L226,58" marker-end="url(#mA)"/><path class="arrow" d="M324,58 L336,58" marker-end="url(#mA)"/><path class="arrow" d="M434,58 L446,58" marker-end="url(#mA)"/><path class="arrow" d="M544,58 L556,58" marker-end="url(#mA)"/>
+      <text class="lb" x="8" y="122">Secondary: soil is still there</text>
+      <g data-k="secondary succession" data-hl="276 158 52 28"><rect class="boxf" x="228" y="134" width="96" height="48" rx="8"/><text class="lb" x="276" y="156" text-anchor="middle">Fire or flood</text><text class="lbs" x="276" y="171" text-anchor="middle">soil remains</text></g>
+      <rect class="box" x="338" y="134" width="96" height="48" rx="8"/><text class="lb" x="386" y="162" text-anchor="middle">Grasses</text>
+      <rect class="box" x="448" y="134" width="96" height="48" rx="8"/><text class="lb" x="496" y="162" text-anchor="middle">Shrubs</text>
+      <rect class="box" x="558" y="134" width="96" height="48" rx="8"/><text class="lb" x="606" y="156" text-anchor="middle">Trees</text><text class="lbs" x="606" y="171" text-anchor="middle">climax community</text>
+      <path class="arrow" d="M324,158 L336,158" marker-end="url(#mA)"/><path class="arrow" d="M434,158 L446,158" marker-end="url(#mA)"/><path class="arrow" d="M544,158 L556,158" marker-end="url(#mA)"/>
+      <path class="arrow" d="M8,212 L650,212" marker-end="url(#mA)"/><text class="cap" x="8" y="205">Time →  Primary takes much longer because it has to make soil first.</text>
+    </svg></div></div></div>
+  <div class="game" style="margin-top:14px"><b>Goldfish Getaway:</b> the food-web slider at each stop showed <span class="g" tabindex="0" data-g="retrogression">retrogression</span>. At the Aral Sea, fish vanished first, then the birds that ate them, and the seabed became desert.</div>
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li><b>Succession:</b> gradual change in the species living in an area over time.</li>
+    <li><b>Primary</b> starts on bare rock with no soil and takes a long time. <b>Secondary</b> starts after a disturbance where soil remains, and goes faster.</li>
+    <li><b>Pioneer species</b> (lichens) come first and make soil.</li>
+    <li>A <b>climax community</b> is the stable, mature community at the end of succession.</li>
+  </ul></div>
+</section>
+<!-- 5.1 GROWTH -->
+<section class="sec" id="s51">
+  <div class="sec-head"><span class="sec-num">5.1</span><h2>How populations grow</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 5 slides <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p2" target="_blank" rel="noopener">3</a>–<a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p19" target="_blank" rel="noopener">20</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li>A population is described by three things: its <dfn class="g" tabindex="0" data-g="geographic distribution">geographic distribution</dfn> (range), its <dfn class="g" tabindex="0" data-g="population density">population density</dfn>, and its <dfn class="g" tabindex="0" data-g="growth rate">growth rate</dfn>.</li>
+      <li>Population size changes through births, deaths, <dfn class="g" tabindex="0" data-g="immigration">immigration</dfn> (moving in) and <dfn class="g" tabindex="0" data-g="emigration">emigration</dfn> (moving out).</li>
+      <li>With unlimited resources, a population shows <dfn class="g" tabindex="0" data-g="exponential growth">exponential growth</dfn>: a J-shaped curve.</li>
+      <li>When resources run short, growth slows and levels off at the <dfn class="g" tabindex="0" data-g="carrying capacity">carrying capacity</dfn>: <dfn class="g" tabindex="0" data-g="logistic growth">logistic growth</dfn>, an S-shaped curve.</li>
+    </ul>
+    <aside class="terms"><h3>Key terms</h3><dl>
+      <div><dt class="g" tabindex="0" data-g="population density">Population density</dt><dd>individuals per unit of area</dd></div>
+      <div><dt class="g" tabindex="0" data-g="immigration">Immigration</dt><dd>moving <b>in</b></dd></div>
+      <div><dt class="g" tabindex="0" data-g="emigration">Emigration</dt><dd>moving out (<b>e</b>xit)</dd></div>
+      <div><dt class="g" tabindex="0" data-g="carrying capacity">Carrying capacity (K)</dt><dd>the most individuals an environment can support</dd></div>
+    </dl></aside>
+  </div>
+  <div class="card">
+    <div class="fig" id="fig-pop"><span class="figno">Fig 5.1 · Ch 5 slides 6–7</span><h4>What changes population size</h4>
+    <svg class="dia" viewBox="0 0 470 190" role="img" aria-label="Births and immigration add to a population; deaths and emigration remove from it"><title>Population inputs and outputs</title>
+      <rect class="box" x="165" y="60" width="140" height="70" rx="10"/><text class="lb" x="235" y="92" text-anchor="middle">Population</text><text class="lbs" x="235" y="108" text-anchor="middle">size goes up or down</text>
+      <path class="arrow" d="M20,78 L160,78" marker-end="url(#mA)"/><text class="lb" x="20" y="70">Births</text>
+      <g data-k="immigration" data-hl="80 116 70 18"><path class="arrow" d="M20,118 L160,118" marker-end="url(#mA)"/><text class="lb" x="20" y="110">Immigration</text><text class="lbs" x="20" y="138">moving in</text></g>
+      <path class="arrowf" d="M310,78 L450,78" marker-end="url(#mF)"/><text class="lb" x="320" y="70">Deaths</text>
+      <g data-k="emigration" data-hl="380 116 70 18"><path class="arrowf" d="M310,118 L450,118" marker-end="url(#mF)"/><text class="lb" x="320" y="110">Emigration</text><text class="lbs" x="320" y="138">moving out</text></g>
+      <text class="cap" x="20" y="175">Births &gt; deaths: grows. Deaths &gt; births: shrinks. Equal: stays about the same.</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Density</dt><dd>More individuals in the same space means higher density. Emigration lowers density.</dd>
+      <dt>Disease</dt><dd>Dense populations pass disease faster. Immigrants can bring new diseases in.</dd>
+    </dl></div>
+  </div>
+  <div class="card">
+    <div class="fig" id="fig-js"><span class="figno">Fig 5.2 · Ch 5 slides 9–12</span><h4>J-curve vs S-curve</h4>
+    <svg class="dia" viewBox="0 0 470 240" role="img" aria-label="Exponential growth rises steeply in a J; logistic growth levels off at carrying capacity in an S"><title>Exponential and logistic growth</title>
+      <path class="axis" d="M50,20 L50,210 L290,210"/><text class="cap" x="170" y="230" text-anchor="middle">Time</text><text class="cap" x="18" y="120" transform="rotate(-90 18 120)" text-anchor="middle">Population size</text>
+      <g data-k="carrying capacity" data-hl="170 82 122 12"><path class="kl" d="M50,82 L290,82"/></g>
+      <g data-k="exponential growth" data-hl="215 120 40 95"><path class="jl" d="M52,207 C150,204 205,160 240,22"/></g>
+      <g data-k="logistic growth" data-hl="170 140 80 65"><path class="sl" d="M52,207 C115,204 140,95 190,86 C230,82 260,83 290,83"/></g>
+      <line class="ld" x1="236" y1="40" x2="306" y2="30"/><circle class="dot" cx="236" cy="40" r="2.2"/><text class="lb" x="310" y="30">Exponential: J-curve</text><text class="lbs" x="310" y="45">unlimited food and space</text>
+      <line class="ld" x1="270" y1="82" x2="306" y2="92"/><circle class="dot" cx="270" cy="82" r="2.2"/><text class="lb" x="310" y="92">Carrying capacity (K)</text><text class="lbs" x="310" y="107">the most it can support</text>
+      <line class="ld" x1="140" y1="122" x2="306" y2="150"/><circle class="dot" cx="140" cy="122" r="2.2"/><text class="lb" x="310" y="150">Logistic: S-curve</text><text class="lbs" x="310" y="165">slows, then levels off at K</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>J-curve</dt><dd>Reproduces at a constant rate with nothing in the way. Can wreck its environment by using everything up.</dd>
+      <dt>S-curve</dt><dd>Grows fast, then slows as resources run low, and levels off at K.</dd>
+      <dt>Over K</dt><dd>Stay above K too long and food runs out: the population crashes.</dd>
+    </dl><div class="game"><b>Goldfish Getaway:</b> your first few stops were a J-curve: 2 → 40 → 400. Lake Mead cut K in half (Location 8); the Chicago Canal doubled it (Location 1).</div></div>
+  </div>
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li>Three characteristics: <b>geographic distribution</b> (range), <b>density</b>, <b>growth rate</b>.</li>
+    <li>Size changes by births, deaths, immigration (in) and emigration (out).</li>
+    <li>Unrestricted (exponential) growth happens with unlimited resources: J-curve.</li>
+    <li><b>Carrying capacity:</b> the largest population an environment can support.</li>
+    <li>The logistic curve <b>levels off</b> at carrying capacity: S-curve.</li>
+    <li>Above carrying capacity too long: resources run out and the population declines.</li>
+    <li>Birth rate = death rate: no growth, size stays about the same.</li>
+  </ul></div>
+</section>
+
+<!-- 5.2 LIMITING -->
+<section class="sec" id="s52">
+  <div class="sec-head"><span class="sec-num">5.2</span><h2>Limiting factors</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 5 slides <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p20" target="_blank" rel="noopener">21</a>–<a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p38" target="_blank" rel="noopener">39</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li>A <dfn class="g" tabindex="0" data-g="limiting factor">limiting factor</dfn> is anything that keeps a population from growing without limit.</li>
+      <li>A <dfn class="g" tabindex="0" data-g="limiting nutrient">limiting nutrient</dfn> is in short supply. Add more of it, and life that needed it grows fast.</li>
+      <li><dfn class="g" tabindex="0" data-g="density-dependent">Density-dependent</dfn> factors get stronger when a population is crowded: competition, predation, parasitism, disease.</li>
+      <li><dfn class="g" tabindex="0" data-g="density-independent">Density-independent</dfn> factors hit no matter how many there are: unusual weather, natural disasters, seasonal cycles, some human activities like damming rivers.</li>
+    </ul>
+    <aside class="terms"><h3>Quick test</h3><dl>
+      <div><dt>Ask:</dt><dd>would it be worse if the population were more crowded?</dd></div>
+      <div><dt>Yes</dt><dd>density-dependent</dd></div>
+      <div><dt>No</dt><dd>density-independent</dd></div>
+    </dl></aside>
+  </div>
+  <div class="grid2">
+    <article class="dd"><h3>Density-dependent: worse when crowded</h3><ul>
+      <li><b>Competition</b> for food, water, space. Lake Tahoe: goldfish vs native fish.</li>
+      <li><b>Predation</b>. Hamilton Harbour goldfish grew too big to be eaten.</li>
+      <li><b>Parasitism</b>. Bait Bucket detour.</li>
+      <li><b>Disease</b>, which spreads faster in crowds.</li>
+      <li><b>Resource shortages</b> from a growing population.</li></ul></article>
+    <article class="di"><h3>Density-independent: hits no matter how many</h3><ul>
+      <li><b>Unusual weather</b>: winterkill, Tropical Storm Bertha.</li>
+      <li><b>Natural disasters</b>: floods, fires, hurricanes.</li>
+      <li><b>Seasonal cycles</b>.</li>
+      <li><b>Human activities</b>: damming rivers, draining the Aral Sea, road salt.</li>
+      <li>Abiotic limits like low oxygen in the Gulf dead zone.</li></ul></article>
+  </div>
+  <div class="card">
+    <div class="fig" id="fig-pp"><span class="figno">Fig 5.3 · Ch 5 slides 29–30</span><h4>Predator and prey</h4>
+    <svg class="dia" viewBox="0 0 470 200" role="img" aria-label="Prey numbers rise and fall, and predator numbers follow a little later"><title>Predator and prey cycles</title>
+      <path class="axis" d="M50,20 L50,175 L290,175"/><text class="cap" x="170" y="195" text-anchor="middle">Time</text><text class="cap" x="18" y="100" transform="rotate(-90 18 100)" text-anchor="middle">Number</text>
+      <g data-k="prey" data-hl="80 60 25 18"><path class="sl" d="M50,110 C65,40 95,40 110,110 C125,170 155,170 170,110 C185,40 215,40 230,110 C245,170 275,170 290,110"/></g>
+      <g data-k="predator" data-hl="110 80 25 16"><path class="jl" d="M80,120 C95,76 125,76 140,120 C155,150 185,150 200,120 C215,76 245,76 260,120 C270,138 280,146 290,146"/></g>
+      <line class="ld" x1="80" y1="48" x2="306" y2="50"/><circle class="dot" cx="80" cy="48" r="2.2"/><text class="lb" x="310" y="50">Prey (moose)</text><text class="lbs" x="310" y="65">rise first</text>
+      <line class="ld" x1="110" y1="80" x2="306" y2="100"/><circle class="dot" cx="110" cy="80" r="2.2"/><text class="lb" x="310" y="100">Predators (wolves)</text><text class="lbs" x="310" y="115">follow, then prey drop</text>
+      <text class="cap" x="310" y="150">Pattern only, like Isle Royale.</text><text class="cap" x="310" y="165">Not real counts.</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Idea</dt><dd>More prey feeds more predators. More predators eat more prey, so prey fall, then predators fall.</dd>
+      <dt>Why DD</dt><dd>Predation matters most when prey are crowded and easy to find.</dd>
+    </dl><div class="game"><b>Goldfish Getaway, Location 4:</b> farm runoff adds phosphorus, a limiting nutrient, to Saginaw Bay, so algae bloom.</div></div>
+  </div>
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li>A <b>limiting factor</b> prevents unlimited growth.</li>
+    <li>Add a <b>limiting nutrient</b> and the life that needed it grows quickly, like an algae bloom.</li>
+    <li>Four density-dependent factors: <b>competition, predation, parasitism, disease</b>.</li>
+    <li>Density-dependent factors are strongest when a population is <b>large and dense</b>.</li>
+    <li>Resource shortages from a growing population are <b>density-dependent</b>.</li>
+    <li>Density-independent factors affect populations the same way <b>regardless of size</b>.</li>
+    <li>Unusual weather is <b>density-independent</b>: it hits whether there are 10 or 10,000.</li>
+  </ul></div>
+</section>
+
+<!-- 5.3 HUMANS -->
+<section class="sec" id="s53">
+  <div class="sec-head"><span class="sec-num">5.3</span><h2>Human population growth</h2><button class="listen" type="button">Listen</button><span class="slides">Ch 5 slides <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p39" target="_blank" rel="noopener">40</a>–<a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p61" target="_blank" rel="noopener">62</a></span></div>
+  <div class="intro read">
+    <ul>
+      <li>For most of history, limiting factors kept human growth slow.</li>
+      <li>About 500 years ago, growth sped up. Advances in agriculture and industry, plus better sanitation, medicine and healthcare, lowered death rates while birth rates stayed high.</li>
+      <li><dfn class="g" tabindex="0" data-g="demography">Demography</dfn> is the study of human populations: how big they are and how they will change.</li>
+      <li>The <dfn class="g" tabindex="0" data-g="demographic transition">demographic transition</dfn> is a change from high birth and death rates to low ones.</li>
+      <li>An <dfn class="g" tabindex="0" data-g="age-structure diagram">age-structure diagram</dfn> shows a country’s population by age group and gender. It predicts future growth.</li>
+    </ul>
+    <aside class="terms"><h3>Key terms</h3><dl>
+      <div><dt class="g" tabindex="0" data-g="demography">Demography</dt><dd>study of human populations</dd></div>
+      <div><dt class="g" tabindex="0" data-g="demographic transition">Demographic transition</dt><dd>high birth and death rates → low ones</dd></div>
+      <div><dt class="g" tabindex="0" data-g="age-structure diagram">Age-structure diagram</dt><dd>population by age group and gender</dd></div>
+    </dl></aside>
+  </div>
+  <div class="card">
+    <div class="fig" id="fig-dt"><span class="figno">Fig 5.4 · Ch 5 slides 47–50</span><h4>The demographic transition</h4>
+    <svg class="dia" viewBox="0 0 470 230" role="img" aria-label="Stage 1 high birth and death rates; stage 2 death rate drops; stage 3 birth rate drops too"><title>Demographic transition</title>
+      <path class="axis" d="M50,25 L50,200 L290,200"/><text class="cap" x="18" y="112" transform="rotate(-90 18 112)" text-anchor="middle">Rate</text>
+      <line class="lat" x1="130" y1="25" x2="130" y2="200"/><line class="lat" x1="210" y1="25" x2="210" y2="200"/>
+      <text class="lb" x="90" y="218" text-anchor="middle">Stage I</text><text class="lb" x="170" y="218" text-anchor="middle">Stage II</text><text class="lb" x="250" y="218" text-anchor="middle">Stage III</text>
+      <g data-k="demographic transition" data-hl="170 100 40 55"><path class="gap" d="M130,52 L210,62 L210,166 C190,168 160,164 140,152 C135,120 132,80 130,66 Z"/></g>
+      <path class="jl" d="M52,50 L130,52 L210,62 C240,110 260,150 290,160"/>
+      <path class="sl" d="M52,64 L110,66 C125,80 132,140 145,154 C170,166 220,168 290,166"/>
+      <line class="ld" x1="100" y1="51" x2="306" y2="40"/><circle class="dot" cx="100" cy="51" r="2.2"/><text class="lb" x="310" y="40">Birth rate</text>
+      <line class="ld" x1="138" y1="140" x2="306" y2="80"/><circle class="dot" cx="138" cy="140" r="2.2"/><text class="lb" x="310" y="80">Death rate</text><text class="lbs" x="310" y="95">drops first: medicine,</text><text class="lbs" x="310" y="109">sanitation, food</text>
+      <line class="ld" x1="185" y1="110" x2="306" y2="140"/><circle class="dot" cx="185" cy="110" r="2.2"/><text class="lb" x="310" y="140">Big gap = fast growth</text>
+      <line class="ld" x1="270" y1="162" x2="306" y2="178"/><circle class="dot" cx="270" cy="162" r="2.2"/><text class="lb" x="310" y="178">Both low: growth slows</text><text class="lbs" x="310" y="193">post-industrial nations</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Stage I</dt><dd>High birth rate, high death rate. Where humanity started.</dd>
+      <dt>Stage II</dt><dd>Death rate drops, birth rate stays high. Population grows fast.</dd>
+      <dt>Stage III</dt><dd>Birth rate drops too. Growth slows or stops. The US, Japan and much of Europe are here.</dd>
+      <dt>Money</dt><dd>Wealthier countries usually have better healthcare and education and lower birth rates.</dd>
+    </dl></div>
+  </div>
+  <div class="card">
+    <div class="fig" id="fig-age"><span class="figno">Fig 5.5 · Ch 5 slides 51–53</span><h4>Age-structure diagrams</h4>
+    <svg class="dia" viewBox="0 0 470 240" role="img" aria-label="Rwanda's diagram is wide at the bottom; the United States' is about even"><title>Age structure</title>
+      <g data-k="age-structure diagram" data-hl="115 118 90 74"><rect class="bar" x="26" y="178" width="88" height="16"/><rect class="barf" x="116" y="178" width="88" height="16"/><rect class="bar" x="38" y="160" width="76" height="16"/><rect class="barf" x="116" y="160" width="76" height="16"/><rect class="bar" x="50" y="142" width="64" height="16"/><rect class="barf" x="116" y="142" width="64" height="16"/><rect class="bar" x="62" y="124" width="52" height="16"/><rect class="barf" x="116" y="124" width="52" height="16"/><rect class="bar" x="74" y="106" width="40" height="16"/><rect class="barf" x="116" y="106" width="40" height="16"/><rect class="bar" x="86" y="88" width="28" height="16"/><rect class="barf" x="116" y="88" width="28" height="16"/><rect class="bar" x="98" y="70" width="16" height="16"/><rect class="barf" x="116" y="70" width="16" height="16"/><rect class="bar" x="106" y="52" width="8" height="16"/><rect class="barf" x="116" y="52" width="8" height="16"/></g>
+      <g><rect class="bar" x="304" y="178" width="40" height="16"/><rect class="barf" x="346" y="178" width="40" height="16"/><rect class="bar" x="302" y="160" width="42" height="16"/><rect class="barf" x="346" y="160" width="42" height="16"/><rect class="bar" x="300" y="142" width="44" height="16"/><rect class="barf" x="346" y="142" width="44" height="16"/><rect class="bar" x="300" y="124" width="44" height="16"/><rect class="barf" x="346" y="124" width="44" height="16"/><rect class="bar" x="301" y="106" width="43" height="16"/><rect class="barf" x="346" y="106" width="43" height="16"/><rect class="bar" x="304" y="88" width="40" height="16"/><rect class="barf" x="346" y="88" width="40" height="16"/><rect class="bar" x="310" y="70" width="34" height="16"/><rect class="barf" x="346" y="70" width="34" height="16"/><rect class="bar" x="320" y="52" width="24" height="16"/><rect class="barf" x="346" y="52" width="24" height="16"/></g>
+      <text class="lb" x="115" y="214" text-anchor="middle">Rwanda</text><text class="lbs" x="115" y="229" text-anchor="middle">many young people: fast growth</text>
+      <text class="lb" x="345" y="214" text-anchor="middle">United States</text><text class="lbs" x="345" y="229" text-anchor="middle">about even: slow, steady growth</text>
+      <text class="cap" x="235" y="14" text-anchor="middle">Each bar is an age group, youngest at the bottom.</text>
+      <text class="cap" x="235" y="30" text-anchor="middle">Males left, females right. Shapes only, not exact data.</text>
+    </svg></div>
+    <div class="facts"><dl>
+      <dt>Wide base</dt><dd>Lots of children who will grow up and have children: the population will grow fast (Rwanda could double in about 30 years).</dd>
+      <dt>Even shape</dt><dd>Similar numbers in each age group: slow, steady growth.</dd>
+    </dl><p class="tip"><b>Have humans reached carrying capacity?</b> Ecologists warn growth could damage the environment; economists argue technology can help. Use evidence either way.</p></div>
+  </div>
+  <div class="review read"><h3>Know for the review</h3><ul>
+    <li>Growth sped up about <b>500 years ago</b>: agriculture, industry, sanitation, medicine lowered death rates.</li>
+    <li><b>Demography</b> is the study of human populations.</li>
+    <li>Humanity started in <b>Stage I</b> (high birth and death rates).</li>
+    <li>Stage I → II: the <b>death rate drops</b> (better food, medicine, sanitation), birth rate stays high.</li>
+    <li>Post-industrial nations end in <b>Stage III</b>: low birth and death rates, slow growth.</li>
+    <li>Age-structure diagrams show population by <b>age group and gender</b> and predict growth.</li>
+    <li>Economic factors matter: wealth brings healthcare and education, and lower birth rates.</li>
+  </ul></div>
+</section>
+
+<!-- GG -->
+<section class="sec" id="sgg">
+  <div class="sec-head"><span class="sec-num">GG</span><h2>Where you saw it in Goldfish Getaway</h2></div>
+  <div class="tbl"><table><thead><tr><th>Location</th><th>What happened</th><th>Concept</th><th>Read more</th></tr></thead><tbody>
+    <tr><td>4: Saginaw Bay</td><td>Farm phosphorus fed algae</td><td>Limiting nutrient</td><td><a href="#s52">5.2</a></td></tr>
+    <tr><td>7: Hamilton Harbour</td><td>Goldfish outgrew their predators</td><td>Lost predation (density-dependent)</td><td><a href="#s52">5.2</a></td></tr>
+    <tr><td>1: Chicago Canal</td><td>A new watershed opened up</td><td>More habitat, higher carrying capacity</td><td><a href="#s51">5.1</a></td></tr>
+    <tr><td>10: Gulf Dead Zone</td><td>Low oxygen and salt</td><td>Abiotic, density-independent limits</td><td><a href="#s42">4.2</a>, <a href="#s52">5.2</a></td></tr>
+    <tr><td>3: Lake Tahoe</td><td>Goldfish beat native fish to food</td><td>Competition, overlapping niches</td><td><a href="#s42">4.2</a></td></tr>
+    <tr><td>8: Lake Mead</td><td>The lake shrank</td><td>Lower carrying capacity</td><td><a href="#s51">5.1</a></td></tr>
+    <tr><td>5: Aral Sea</td><td>Rivers used to grow cotton; salt stayed</td><td>Human activity (density-independent), retrogression</td><td><a href="#s43">4.3</a>, <a href="#s52">5.2</a></td></tr>
+  </tbody></table></div>
+</section>
+<section class="sec" id="qmap"><div class="sec-head"><span class="sec-num">Q</span><h2>Review map</h2></div>
+<p class="lede">Every question on the Chapters 4 &amp; 5 Review (linked to slides), the section here that answers it, and the slide in our decks.</p>
+<div class="tbl qmap"><table><thead><tr><th>#</th><th>Question</th><th>Section</th><th>Slides</th></tr></thead><tbody><tr class="grp"><td colspan="4">4.1 Climate</td></tr><tr><td>1</td><td>Difference between climate and weather</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_24" target="_blank" rel="noopener">Ch 4 · 11</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46ed31ceed_0_27" target="_blank" rel="noopener">Ch 4 · 66</a></td></tr><tr><td>2</td><td>Factors that play a role in Earth’s climate</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_24" target="_blank" rel="noopener">Ch 4 · 11</a></td></tr><tr><td>3</td><td>What keeps Earth’s temperature in check; too much, too little</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_39" target="_blank" rel="noopener">Ch 4 · 12</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_52" target="_blank" rel="noopener">Ch 4 · 14</a></td></tr><tr><td>4</td><td>Latitude: climate zones differ because of the ___ of the ___</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_74" target="_blank" rel="noopener">Ch 4 · 18</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_100" target="_blank" rel="noopener">Ch 4 · 27</a></td></tr><tr><td>5</td><td>How warm air and cool air move</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_138" target="_blank" rel="noopener">Ch 4 · 39</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_130" target="_blank" rel="noopener">Ch 4 · 37</a></td></tr><tr><td>6</td><td>What unequal heating causes</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_138" target="_blank" rel="noopener">Ch 4 · 39</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_154" target="_blank" rel="noopener">Ch 4 · 42</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46ed31ceed_0_37" target="_blank" rel="noopener">Ch 4 · 67</a></td></tr><tr><td>7</td><td>What causes weather</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46ed31ceed_0_22" target="_blank" rel="noopener">Ch 4 · 65</a></td></tr><tr><td>8</td><td>How mountains affect where water goes</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_24" target="_blank" rel="noopener">Ch 4 · 11</a></td></tr><tr><td>9</td><td>Latitudes of the polar, temperate and tropical zones</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_109" target="_blank" rel="noopener">Ch 4 · 33</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_122" target="_blank" rel="noopener">Ch 4 · 34</a></td></tr><tr><td>10</td><td>Temperature trend away from the equator</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_74" target="_blank" rel="noopener">Ch 4 · 18</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_109" target="_blank" rel="noopener">Ch 4 · 33</a></td></tr><tr><td>11</td><td>How biomes change with latitude, landforms and water</td><td><a href="#s41">4.1</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_86" target="_blank" rel="noopener">Ch 4 · 22</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_96" target="_blank" rel="noopener">Ch 4 · 23</a></td></tr><tr class="grp"><td colspan="4">4.2 Interactions</td></tr><tr><td>12</td><td>List 3 biotic factors</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_38" target="_blank" rel="noopener">Ch 4 · 44</a></td></tr><tr><td>13</td><td>List 3 abiotic factors</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_38" target="_blank" rel="noopener">Ch 4 · 44</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_43" target="_blank" rel="noopener">Ch 4 · 45</a></td></tr><tr><td>14</td><td>Is soil biotic or abiotic?</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_38" target="_blank" rel="noopener">Ch 4 · 44</a></td></tr><tr><td>15</td><td>Do living predators affect other biotic factors?</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_163" target="_blank" rel="noopener">Ch 4 · 43</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p28" target="_blank" rel="noopener">Ch 5 · 29</a></td></tr><tr><td>16</td><td>Niche vs habitat</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_1_163" target="_blank" rel="noopener">Ch 4 · 43</a></td></tr><tr><td>17</td><td>What happens if niches overlap</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_55" target="_blank" rel="noopener">Ch 4 · 48</a></td></tr><tr><td>18</td><td>Predator vs prey</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p28" target="_blank" rel="noopener">Ch 5 · 29</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p29" target="_blank" rel="noopener">Ch 5 · 30</a></td></tr><tr><td>19</td><td>Same habitat, different niches: more or less competition?</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_55" target="_blank" rel="noopener">Ch 4 · 48</a></td></tr><tr><td>20</td><td>Mutualism, commensalism, parasitism</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_63" target="_blank" rel="noopener">Ch 4 · 50</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_75" target="_blank" rel="noopener">Ch 4 · 53</a></td></tr><tr><td>21</td><td>How the heartworm acted as a parasite</td><td><a href="#s42">4.2</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_63" target="_blank" rel="noopener">Ch 4 · 50</a></td></tr><tr class="grp"><td colspan="4">4.3 Succession</td></tr><tr><td>22</td><td>Define ecological succession</td><td><a href="#s43">4.3</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_84" target="_blank" rel="noopener">Ch 4 · 56</a></td></tr><tr><td>23</td><td>Primary vs secondary succession</td><td><a href="#s43">4.3</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46ed31ceed_0_47" target="_blank" rel="noopener">Ch 4 · 69</a>, <a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_84" target="_blank" rel="noopener">Ch 4 · 56</a></td></tr><tr><td>24</td><td>What is a climax community?</td><td><a href="#s43">4.3</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_84" target="_blank" rel="noopener">Ch 4 · 56</a></td></tr><tr class="grp"><td colspan="4">5.1 Growth</td></tr><tr><td>25</td><td>Three characteristics of a population</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p2" target="_blank" rel="noopener">Ch 5 · 3</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p3" target="_blank" rel="noopener">Ch 5 · 4</a></td></tr><tr><td>26</td><td>The range or area a population occupies</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p3" target="_blank" rel="noopener">Ch 5 · 4</a></td></tr><tr><td>27</td><td>Three factors that affect population size</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p4" target="_blank" rel="noopener">Ch 5 · 5</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p5" target="_blank" rel="noopener">Ch 5 · 6</a></td></tr><tr><td>28</td><td>Immigration vs emigration</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p6" target="_blank" rel="noopener">Ch 5 · 7</a></td></tr><tr><td>29</td><td>How emigration lowers density</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p3" target="_blank" rel="noopener">Ch 5 · 4</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p6" target="_blank" rel="noopener">Ch 5 · 7</a></td></tr><tr><td>30</td><td>Death rate higher than birth rate</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p5" target="_blank" rel="noopener">Ch 5 · 6</a></td></tr><tr><td>31</td><td>Birth rate equals death rate</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p5" target="_blank" rel="noopener">Ch 5 · 6</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p49" target="_blank" rel="noopener">Ch 5 · 50</a></td></tr><tr><td>32</td><td>When growth can be unrestricted</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p8" target="_blank" rel="noopener">Ch 5 · 9</a></td></tr><tr><td>33</td><td>Can exponential growth harm the environment?</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p8" target="_blank" rel="noopener">Ch 5 · 9</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p10" target="_blank" rel="noopener">Ch 5 · 11</a></td></tr><tr><td>34</td><td>What is carrying capacity?</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p10" target="_blank" rel="noopener">Ch 5 · 11</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p11" target="_blank" rel="noopener">Ch 5 · 12</a></td></tr><tr><td>35</td><td>End of the logistic curve</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p10" target="_blank" rel="noopener">Ch 5 · 11</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p11" target="_blank" rel="noopener">Ch 5 · 12</a></td></tr><tr><td>36</td><td>Staying above carrying capacity too long</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p11" target="_blank" rel="noopener">Ch 5 · 12</a></td></tr><tr><td>37</td><td>Do populations change over time? Why?</td><td><a href="#s51">5.1</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p5" target="_blank" rel="noopener">Ch 5 · 6</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p8" target="_blank" rel="noopener">Ch 5 · 9</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p10" target="_blank" rel="noopener">Ch 5 · 11</a></td></tr><tr class="grp"><td colspan="4">5.2 Limiting factors</td></tr><tr><td>38</td><td>Name for any factor that prevents unlimited growth</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p22" target="_blank" rel="noopener">Ch 5 · 23</a></td></tr><tr><td>39</td><td>Adding a limiting nutrient</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p21" target="_blank" rel="noopener">Ch 5 · 22</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p22" target="_blank" rel="noopener">Ch 5 · 23</a></td></tr><tr><td>40</td><td>The 4 density-dependent factors, with examples</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p24" target="_blank" rel="noopener">Ch 5 · 25</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p26" target="_blank" rel="noopener">Ch 5 · 27</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p28" target="_blank" rel="noopener">Ch 5 · 29</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p30" target="_blank" rel="noopener">Ch 5 · 31</a></td></tr><tr><td>41</td><td>Resource shortages are density-___</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p23" target="_blank" rel="noopener">Ch 5 · 24</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p24" target="_blank" rel="noopener">Ch 5 · 25</a></td></tr><tr><td>42</td><td>Population density and spreading disease</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p24" target="_blank" rel="noopener">Ch 5 · 25</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p25" target="_blank" rel="noopener">Ch 5 · 26</a></td></tr><tr><td>43</td><td>How immigration can increase disease</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p6" target="_blank" rel="noopener">Ch 5 · 7</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p24" target="_blank" rel="noopener">Ch 5 · 25</a></td></tr><tr><td>44</td><td>What is a density-independent factor?</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p31" target="_blank" rel="noopener">Ch 5 · 32</a></td></tr><tr><td>45</td><td>Examples of density-independent factors</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p32" target="_blank" rel="noopener">Ch 5 · 33</a></td></tr><tr><td>46</td><td>Is unusual weather DD or DI?</td><td><a href="#s52">5.2</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p31" target="_blank" rel="noopener">Ch 5 · 32</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p32" target="_blank" rel="noopener">Ch 5 · 33</a></td></tr><tr class="grp"><td colspan="4">5.3 Humans</td></tr><tr><td>47</td><td>Why human growth sped up in the last 500 years</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p42" target="_blank" rel="noopener">Ch 5 · 43</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p43" target="_blank" rel="noopener">Ch 5 · 44</a></td></tr><tr><td>48</td><td>What is demography?</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p44" target="_blank" rel="noopener">Ch 5 · 45</a></td></tr><tr><td>49</td><td>Which stage humanity started in</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p48" target="_blank" rel="noopener">Ch 5 · 49</a></td></tr><tr><td>50</td><td>Stage I vs Stage II</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p48" target="_blank" rel="noopener">Ch 5 · 49</a></td></tr><tr><td>51</td><td>What moves a country from Stage I to II</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p42" target="_blank" rel="noopener">Ch 5 · 43</a></td></tr><tr><td>52</td><td>Where post-industrial nations end up</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p47" target="_blank" rel="noopener">Ch 5 · 48</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p48" target="_blank" rel="noopener">Ch 5 · 49</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p49" target="_blank" rel="noopener">Ch 5 · 50</a></td></tr><tr><td>53</td><td>What an age-structure diagram tells us</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p50" target="_blank" rel="noopener">Ch 5 · 51</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p51" target="_blank" rel="noopener">Ch 5 · 52</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p52" target="_blank" rel="noopener">Ch 5 · 53</a></td></tr><tr><td>54</td><td>Economic factors and population growth</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p42" target="_blank" rel="noopener">Ch 5 · 43</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p55" target="_blank" rel="noopener">Ch 5 · 56</a></td></tr><tr><td>55</td><td>Have humans reached carrying capacity?</td><td><a href="#s53">5.3</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p53" target="_blank" rel="noopener">Ch 5 · 54</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p54" target="_blank" rel="noopener">Ch 5 · 55</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p55" target="_blank" rel="noopener">Ch 5 · 56</a></td></tr><tr class="grp"><td colspan="4">Goldfish Getaway</td></tr><tr><td>56</td><td>Lake Mead shrank: carrying capacity?</td><td><a href="#sgg">Goldfish</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p10" target="_blank" rel="noopener">Ch 5 · 11</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p11" target="_blank" rel="noopener">Ch 5 · 12</a></td></tr><tr><td>57</td><td>A storm in the Gulf: DD or DI?</td><td><a href="#sgg">Goldfish</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p31" target="_blank" rel="noopener">Ch 5 · 32</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p32" target="_blank" rel="noopener">Ch 5 · 33</a></td></tr><tr><td>58</td><td>Hamilton Harbour: which DD factor did goldfish escape?</td><td><a href="#sgg">Goldfish</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p24" target="_blank" rel="noopener">Ch 5 · 25</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p28" target="_blank" rel="noopener">Ch 5 · 29</a></td></tr><tr><td>59</td><td>Saginaw Bay phosphorus and algae</td><td><a href="#sgg">Goldfish</a></td><td><a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p21" target="_blank" rel="noopener">Ch 5 · 22</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p22" target="_blank" rel="noopener">Ch 5 · 23</a></td></tr><tr><td>60</td><td>Aral Sea: abiotic factors that changed</td><td><a href="#sgg">Goldfish</a></td><td><a href="https://docs.google.com/presentation/d/1exSPy1RHJ4xhNrdKk2N23CW6Baaj23SWsa28aQaCTCU/edit#slide=id.g46f8731580_8_38" target="_blank" rel="noopener">Ch 4 · 44</a>, <a href="https://docs.google.com/presentation/d/1jzwlFk5oOjgwszGfTwEdkEhJSIS3M5IHuGw4T22UlsU/edit#slide=id.p32" target="_blank" rel="noopener">Ch 5 · 33</a></td></tr></tbody></table></div></section><footer>Made for Garber High School Biology. Drawings are simplified diagrams for studying; the predator-prey and age-structure shapes show patterns, not real counts.</footer></div><script>
+const G={"weather": {"d": "Day-to-day conditions in the air: today’s temperature, rain, wind.", "f": null}, "climate": {"d": "The pattern of weather in a place over many years.", "f": null}, "greenhouse effect": {"d": "Gases in the air trap some of the heat from the ground, keeping Earth warm enough for life.", "f": "fig-gh"}, "greenhouse gases": {"d": "Carbon dioxide, methane and water vapor. They let sunlight in but trap heat.", "f": "fig-gh"}, "latitude": {"d": "How far north or south of the equator a place is. It sets the angle of the sun’s rays.", "f": "fig-lat"}, "polar zone": {"d": "66.5° to 90° north and south. Sunlight hits at a very low angle, so it is cold.", "f": "fig-lat"}, "temperate zone": {"d": "Between 23.5° and 66.5°. Has seasons. Michigan is here.", "f": "fig-lat"}, "tropical zone": {"d": "Between 23.5°N and 23.5°S. Sunlight is direct, so it is warm all year.", "f": "fig-lat"}, "unequal heating": {"d": "The equator gets more direct sunlight than the poles. That difference drives winds, ocean currents and weather.", "f": "fig-conv"}, "convection": {"d": "Heat moving in a loop: warm air or water rises, cools, sinks and flows back.", "f": "fig-conv"}, "rain shadow": {"d": "The dry side of a mountain range, where air that already dropped its rain sinks.", "f": "fig-rain"}, "biome": {"d": "A large region with a typical climate and the plants and animals that fit it, like desert or temperate forest.", "f": null}, "biotic": {"d": "Living parts of an ecosystem: plants, animals, bacteria, fungi.", "f": null}, "abiotic": {"d": "Nonliving parts of an ecosystem: temperature, water, sunlight, soil, salt, oxygen.", "f": null}, "habitat": {"d": "Where an organism lives.", "f": "fig-niche"}, "niche": {"d": "An organism’s role: what it eats, where and when it feeds, and the conditions it needs.", "f": "fig-niche"}, "competition": {"d": "Organisms trying to use the same limited resource, like food or space.", "f": "fig-niche"}, "predation": {"d": "One organism (the predator) hunting and eating another (the prey).", "f": "fig-pp"}, "predator": {"d": "The organism that hunts and eats.", "f": "fig-pp"}, "prey": {"d": "The organism that gets hunted and eaten.", "f": "fig-pp"}, "symbiosis": {"d": "A close relationship between two species: mutualism, commensalism or parasitism.", "f": null}, "mutualism": {"d": "Both species benefit (+ +). Example: honeybees and apple blossoms.", "f": null}, "commensalism": {"d": "One species benefits; the other is not helped or harmed (+ 0).", "f": null}, "parasitism": {"d": "One species benefits; the host is harmed (+ −). Example: heartworms in a dog.", "f": null}, "succession": {"d": "The gradual change in which species live in an area over time.", "f": "fig-succ"}, "primary succession": {"d": "Succession starting on bare rock with no soil. Takes a very long time.", "f": "fig-succ"}, "secondary succession": {"d": "Succession after a fire, flood or clearing, where soil remains. Goes faster.", "f": "fig-succ"}, "pioneer species": {"d": "The first organisms to grow on bare rock, like lichens. They break rock into soil.", "f": "fig-succ"}, "climax community": {"d": "A stable, mature community at the end of succession, like an old forest.", "f": "fig-succ"}, "retrogression": {"d": "Succession running backward: an ecosystem losing species and links in its food web.", "f": null}, "geographic distribution": {"d": "The range or area a population lives in.", "f": null}, "population density": {"d": "The number of individuals per unit of area.", "f": null}, "growth rate": {"d": "How fast a population is getting bigger or smaller.", "f": null}, "immigration": {"d": "Individuals moving into an area. Adds to the population.", "f": "fig-pop"}, "emigration": {"d": "Individuals moving out of an area. Lowers the population and its density.", "f": "fig-pop"}, "exponential growth": {"d": "Growth with unlimited resources: the population multiplies at a constant rate. J-shaped curve.", "f": "fig-js"}, "logistic growth": {"d": "Growth that slows and levels off as resources run short. S-shaped curve.", "f": "fig-js"}, "carrying capacity": {"d": "The largest population an environment can support. Written K.", "f": "fig-js"}, "limiting factor": {"d": "Anything that keeps a population from growing without limit.", "f": null}, "limiting nutrient": {"d": "A nutrient in short supply. Adding more lets life grow fast, like phosphorus feeding algae.", "f": null}, "density-dependent": {"d": "A limiting factor that gets stronger when a population is crowded: competition, predation, parasitism, disease.", "f": null}, "density-independent": {"d": "A limiting factor that hits no matter how many there are: weather, disasters, seasons, some human activities.", "f": null}, "demography": {"d": "The study of human populations and how they change.", "f": null}, "demographic transition": {"d": "A shift from high birth and death rates to low ones. Death rates fall first, so the population grows fast in Stage II.", "f": "fig-dt"}, "age-structure diagram": {"d": "A chart of a population by age group and gender. A wide base means fast future growth.", "f": "fig-age"}};
+(function(){
+const pop=document.createElement('div');pop.id='pop';pop.hidden=true;pop.setAttribute('role','tooltip');document.body.append(pop);
+let cur=null;
+function show(el){const k=el.dataset.g,g=G[k];if(!g)return;cur=el;document.querySelectorAll('.g.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+  pop.replaceChildren();
+  if(g.f){const src=document.querySelector('#'+g.f+' svg.dia');if(src){const c=src.cloneNode(true);c.removeAttribute('style');
+    const tgt=c.querySelector('[data-k="'+CSS.escape(k)+'"]');
+    if(tgt&&tgt.dataset.hl){const [cx,cy,rx,ry]=tgt.dataset.hl.split(' ').map(Number);const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('class','hl');e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('rx',rx+6);e.setAttribute('ry',ry+6);c.append(e);}
+    const pz=document.createElement('div');pz.className='pz';pz.append(c);pop.append(pz);}}
+  const h=document.createElement('h5');h.textContent=k.charAt(0).toUpperCase()+k.slice(1);const p=document.createElement('p');p.textContent=g.d;pop.append(h,p);
+  if(g.f){const s=document.createElement('small');s.textContent=document.querySelector('#'+g.f+' .figno')?.textContent.split('·')[0].trim()||'';pop.append(s);}
+  pop.hidden=false;const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=Math.min(Math.max(12,r.left),innerWidth-pw-12),y=r.bottom+8;if(y+ph>innerHeight-8)y=Math.max(8,r.top-ph-8);pop.style.left=x+'px';pop.style.top=y+'px';}
+function hide(){pop.hidden=true;cur=null;document.querySelectorAll('.g.on').forEach(x=>x.classList.remove('on'));}
+document.querySelectorAll('.g').forEach(el=>{
+  el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',hide);
+  el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);
+  el.addEventListener('click',e=>{e.stopPropagation();if(cur===el)hide();else show(el);});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});});
+document.addEventListener('click',hide);addEventListener('scroll',()=>{if(cur)hide();},{passive:true});
+/* Listen: reads a section's notes and review box aloud, one line at a time */
+const canSpeak='speechSynthesis' in window;let active=null;
+document.querySelectorAll('.listen').forEach(b=>{
+  if(!canSpeak){b.hidden=true;return;}
+  b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{
+    const sec=b.closest('section');const was=active===b;speechSynthesis.cancel();
+    document.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'));
+    if(active){active.textContent='Listen';active.setAttribute('aria-pressed','false');}active=null;if(was)return;
+    active=b;b.textContent='Stop';b.setAttribute('aria-pressed','true');
+    const items=[sec.querySelector('h2'),...sec.querySelectorAll('.read li')];let i=0;
+    const next=()=>{document.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'));
+      if(active!==b||i>=items.length){if(active===b){b.textContent='Listen';b.setAttribute('aria-pressed','false');active=null;}return;}
+      const el=items[i++];el.classList.add('speaking');const u=new SpeechSynthesisUtterance(el.textContent.replace(/→/g,' to ').replace(/\+ \+/g,'plus plus'));u.onend=next;u.onerror=next;speechSynthesis.speak(u);};
+    next();});});
+})();
+</script>
+</body></html>
